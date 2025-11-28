@@ -28,7 +28,7 @@ class UserController extends Controller
      *     tags={"Users"},
      *     summary="List all users",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Success")
+     *     @OA\Responses(response=200, description="Success")
      * )
      */
     public function index()
@@ -52,7 +52,7 @@ class UserController extends Controller
      *             @OA\Property(property="role_id", type="integer", example=1),
      *         )
      *     ),
-     *     @OA\Response(response=201, description="User created")
+     *     @OA\Responses(response=201, description="User created")
      * )
      */
     public function store(StoreUserRequest $request)
@@ -73,7 +73,7 @@ class UserController extends Controller
      *     tags={"Users"},
      *     summary="Show user",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Success")
+     *     @OA\Responses(response=200, description="Success")
      * )
      */
     public function show(User $user)
@@ -87,7 +87,7 @@ class UserController extends Controller
      *     tags={"Users"},
      *     summary="Update user",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Updated")
+     *     @OA\Responses(response=200, description="Updated")
      * )
      */
     public function update(UpdateUserRequest $request, User $user)
@@ -108,7 +108,7 @@ class UserController extends Controller
      *     tags={"Users"},
      *     summary="Delete user",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Deleted")
+     *     @OA\Responses(response=200, description="Deleted")
      * )
      */
     public function destroy(User $user)

@@ -34,7 +34,7 @@ class ScheduleTemplateController extends Controller
      *         required=true,
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateRequest")
      *     ),
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=201,
      *         description="Template created",
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateResource")
@@ -72,7 +72,7 @@ class ScheduleTemplateController extends Controller
      *         required=true,
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateRequest")
      *     ),
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=200,
      *         description="Template updated",
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateResource")
@@ -111,7 +111,7 @@ class ScheduleTemplateController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=200,
      *         description="Template deleted"
      *     )

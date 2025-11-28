@@ -32,7 +32,7 @@ class RoomController extends Controller
      *         required=false,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="List rooms")
+     *     @OA\Responses(response=200, description="List rooms")
      * )
      */
 
@@ -67,7 +67,7 @@ class RoomController extends Controller
      *             @OA\Property(property="is_active", type="boolean", example=true)
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Room created")
+     *     @OA\Responses(response=201, description="Room created")
      * )
      */
 
@@ -103,7 +103,7 @@ class RoomController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="Room detail")
+     *     @OA\Responses(response=200, description="Room detail")
      * )
      */
 
@@ -143,7 +143,7 @@ class RoomController extends Controller
      *             @OA\Property(property="is_active", type="boolean")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Room updated")
+     *     @OA\Responses(response=200, description="Room updated")
      * )
      */
     public function update(UpdateRoomRequest $request, Room $room): JsonResponse
@@ -178,7 +178,7 @@ class RoomController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="Room deleted")
+     *     @OA\Responses(response=200, description="Room deleted")
      * )
      */
     public function destroy(Room $room): JsonResponse

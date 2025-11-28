@@ -23,7 +23,7 @@ class UsageReportController extends Controller
      *     path="/api/usage-reports",
      *     tags={"Usage Reports"},
      *     summary="List usage reports",
-     *     @OA\Response(response=200, description="List usage reports")
+     *     @OA\Responses(response=200, description="List usage reports")
      * )
      */
     public function index(): JsonResponse
@@ -51,7 +51,7 @@ class UsageReportController extends Controller
      *             @OA\Property(property="status", type="string", example="submitted")
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Usage report created")
+     *     @OA\Responses(response=201, description="Usage report created")
      * )
      */
     public function store(StoreUsageReportRequest $request): JsonResponse
@@ -85,7 +85,7 @@ class UsageReportController extends Controller
      *     tags={"Usage Reports"},
      *     summary="Show usage report",
      *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\Response(response=200, description="Usage report detail")
+     *     @OA\Responses(response=200, description="Usage report detail")
      * )
      */
     public function show(UsageReport $usageReport): JsonResponse
@@ -110,7 +110,7 @@ class UsageReportController extends Controller
      *             @OA\Property(property="status", type="string", example="reviewed")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Usage report updated")
+     *     @OA\Responses(response=200, description="Usage report updated")
      * )
      */
     public function update(UpdateUsageReportRequest $request, UsageReport $usageReport): JsonResponse
@@ -140,7 +140,7 @@ class UsageReportController extends Controller
      *     tags={"Usage Reports"},
      *     summary="Delete usage report",
      *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\Response(response=200, description="Report deleted")
+     *     @OA\Responses(response=200, description="Report deleted")
      * )
      */
     public function destroy(UsageReport $usageReport): JsonResponse

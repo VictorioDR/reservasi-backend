@@ -18,13 +18,15 @@ use Illuminate\Support\Facades\Auth;
  */
 class FeedbackController extends Controller
 {
+
+
     /**
      * @OA\Get(
      *     path="/api/admin/feedbacks",
      *     tags={"Feedback"},
      *     summary="List all feedbacks",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Success")
+     *     @OA\Responses(response=200, description="Success")
      * )
      */
     public function index(): JsonResponse
@@ -49,7 +51,7 @@ class FeedbackController extends Controller
      *             @OA\Property(property="related_reservation_id", type="integer", example=5)
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Created")
+     *     @OA\Responses(response=201, description="Created")
      * )
      */
     public function store(StoreFeedbackRequest $request): JsonResponse
@@ -72,7 +74,7 @@ class FeedbackController extends Controller
      *     tags={"Feedback"},
      *     summary="Update feedback status",
      *     @OA\Parameter(name="id", in="path", required=true),
-     *     @OA\Response(response=200, description="Updated")
+     *     @OA\Responses(response=200, description="Updated")
      * )
      */
     public function update(UpdateFeedbackRequest $request, Feedback $feedback): JsonResponse

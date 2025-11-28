@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\RoleSeeder;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 use App\Models\User;
@@ -13,15 +14,6 @@ class FeedbackControllerTest extends TestCase
     use RefreshDatabase;
 
     protected $user;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $this->user = User::factory()->create([
-            'role_id' => 1, // admin
-        ]);
-    }
 
     #[Test]
     public function test_index_returns_feedback_list()

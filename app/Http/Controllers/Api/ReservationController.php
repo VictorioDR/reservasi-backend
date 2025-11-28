@@ -34,7 +34,7 @@ class ReservationController extends Controller
      *         in="query",
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="List of reservations")
+     *     @OA\Responses(response=200, description="List of reservations")
      * )
      */
     public function index(): JsonResponse
@@ -68,7 +68,7 @@ class ReservationController extends Controller
      *             @OA\Property(property="notes", type="string")
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Created")
+     *     @OA\Responses(response=201, description="Created")
      * )
      */
     public function store(StoreReservationRequest $request): JsonResponse
@@ -103,7 +103,7 @@ class ReservationController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="Reservation detail")
+     *     @OA\Responses(response=200, description="Reservation detail")
      * )
      */
     public function show(Reservation $reservation): JsonResponse
@@ -140,7 +140,7 @@ class ReservationController extends Controller
      *             @OA\Property(property="notes", type="string", example="Approved by admin")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Reservation updated")
+     *     @OA\Responses(response=200, description="Reservation updated")
      * )
      */
     public function update(UpdateReservationRequest $request, Reservation $reservation): JsonResponse
@@ -171,7 +171,7 @@ class ReservationController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="Reservation deleted")
+     *     @OA\Responses(response=200, description="Reservation deleted")
      * )
      */
     public function destroy(Reservation $reservation): JsonResponse

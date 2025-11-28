@@ -33,7 +33,7 @@ class ScheduleExceptionController extends Controller
      *         required=true,
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleExceptionRequest")
      *     ),
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=201,
      *         description="Exception created",
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleExceptionResource")
@@ -65,7 +65,7 @@ class ScheduleExceptionController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=200,
      *         description="Exception deleted"
      *     )

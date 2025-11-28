@@ -12,7 +12,7 @@ class ScheduleExceptionFactory extends Factory
     public function definition(): array
     {
         return [
-            'room_id' => fn() => \App\Models\Room::factory(),
+            'room_id' => \App\Models\Room::factory(),
             'date' => $this->faker->dateTimeBetween('+1 day', '+30 days')->format('Y-m-d'),
             'type' => $this->faker->randomElement(['holiday', 'maintenance', 'other']),
             'reason' => $this->faker->sentence(),

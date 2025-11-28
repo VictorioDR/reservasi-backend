@@ -22,7 +22,7 @@ class UsageReportControllerTest extends TestCase
         $reservation = Reservation::factory()->create(['room_id' => $room->id]);
         UsageReport::factory()->count(2)->create(['reservation_id' => $reservation->id]);
 
-        $response = $this->authGet('/api/usage-reports');
+        $response = $this->authGet('/api/admin/usage-reports');
         $response->assertStatus(200);
         $response->assertJsonStructure([
             'status',
@@ -55,7 +55,7 @@ class UsageReportControllerTest extends TestCase
             'status' => 'submitted',
         ];
 
-        $response = $this->authPost('/api/usage-reports', $payload);
+        $response = $this->authPost('/api/admin/usage-reports', $payload);
 
         $response->assertStatus(201);
         $response->assertJsonStructure([
@@ -85,7 +85,7 @@ class UsageReportControllerTest extends TestCase
             'status' => 'action_required',
         ];
 
-        $response = $this->authPut("/api/usage-reports/{$report->id}", $payload);
+        $response = $this->authPut("/api/admin/usage-reports/{$report->id}", $payload);
 
         $response->assertStatus(200);
         $response->assertJsonFragment([
@@ -115,7 +115,7 @@ class UsageReportControllerTest extends TestCase
         $reservation = Reservation::factory()->create(['room_id' => $room->id]);
         $report = UsageReport::factory()->create(['reservation_id' => $reservation->id]);
 
-        $response = $this->authDelete("/api/usage-reports/{$report->id}");
+        $response = $this->authDelete("/api/admin/usage-reports/{$report->id}");
         $response->assertStatus(200);
         $response->assertJson([
             'status' => true,

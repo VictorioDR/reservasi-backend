@@ -24,7 +24,7 @@ class ReservationLogController extends Controller
      *     tags={"Reservation Logs"},
      *     summary="Get all reservation logs",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=200,
      *         description="List of all reservation logs"
      *     )
@@ -58,7 +58,7 @@ class ReservationLogController extends Controller
      *             @OA\Property(property="notes", type="string", example="Approved automatically by system")
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Log created successfully")
+     *     @OA\Responses(response=201, description="Log created successfully")
      * )
      */
     public function store(StoreReservationLogRequest $request): JsonResponse
@@ -95,7 +95,7 @@ class ReservationLogController extends Controller
      *             @OA\Property(property="notes", type="string", example="Cancelled by user")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Reservation log updated successfully")
+     *     @OA\Responses(response=200, description="Reservation log updated successfully")
      * )
      */
     public function update(UpdateReservationLogRequest $request, ReservationLog $reservationLog): JsonResponse
@@ -122,7 +122,7 @@ class ReservationLogController extends Controller
      *         required=true,
      *         description="Reservation log ID"
      *     ),
-     *     @OA\Response(response=200, description="Reservation log deleted successfully")
+     *     @OA\Responses(response=200, description="Reservation log deleted successfully")
      * )
      */
     public function destroy(ReservationLog $reservationLog): JsonResponse

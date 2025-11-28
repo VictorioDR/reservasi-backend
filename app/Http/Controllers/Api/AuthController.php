@@ -41,7 +41,7 @@ class AuthController extends Controller
      *             @OA\Property(property="password_confirmation", type="string", example="secret123")
      *         )
      *     ),
-     *     @OA\Response(response=201, description="User registered")
+     *     @OA\Responses(response=201, description="User registered")
      * )
      */
     public function register(Request $request)
@@ -77,8 +77,8 @@ class AuthController extends Controller
      *             @OA\Property(property="password", type="string", example="secret123")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Login successful"),
-     *     @OA\Response(response=401, description="Invalid credentials")
+     *     @OA\Responses(response=200, description="Login successful"),
+     *     @OA\Responses(response=401, description="Invalid credentials")
      * )
      */
     public function login(Request $request)
@@ -130,7 +130,7 @@ class AuthController extends Controller
      *     tags={"Authentication"},
      *     summary="Refresh JWT token",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Token refreshed")
+     *     @OA\Responses(response=200, description="Token refreshed")
      * )
      */
     public function refresh()
@@ -157,7 +157,7 @@ class AuthController extends Controller
      *     tags={"Authentication"},
      *     summary="Logout user",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="Logged out")
+     *     @OA\Responses(response=200, description="Logged out")
      * )
      */
     public function logout()
@@ -178,7 +178,7 @@ class AuthController extends Controller
      *     tags={"Authentication"},
      *     summary="Get current authenticated user",
      *     security={{"bearerAuth":{}}},
-     *     @OA\Response(response=200, description="User info")
+     *     @OA\Responses(response=200, description="User info")
      * )
      */
     public function me()
@@ -201,7 +201,7 @@ class AuthController extends Controller
      *             @OA\Property(property="email", type="string", example="john@example.com")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Reset link sent")
+     *     @OA\Responses(response=200, description="Reset link sent")
      * )
      */
     public function forgotPassword(Request $request)
@@ -237,7 +237,7 @@ class AuthController extends Controller
      *             @OA\Property(property="password_confirmation", type="string", example="newpassword123")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Password reset successful")
+     *     @OA\Responses(response=200, description="Password reset successful")
      * )
      */
     public function resetPassword(Request $request)

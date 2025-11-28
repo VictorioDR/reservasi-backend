@@ -36,7 +36,7 @@ class BuildingController extends Controller
      *         @OA\Schema(type="integer"),
      *         example=15
      *     ),
-     *     @OA\Response(response=200, description="List buildings")
+     *     @OA\Responses(response=200, description="List buildings")
      * )
      */
     public function index(): JsonResponse
@@ -69,7 +69,7 @@ class BuildingController extends Controller
      *             @OA\Property(property="notes", type="string", example="Some notes")
      *         )
      *     ),
-     *     @OA\Response(response=201, description="Building created")
+     *     @OA\Responses(response=201, description="Building created")
      * )
      */
     public function store(StoreBuildingRequest $request): JsonResponse
@@ -106,7 +106,7 @@ class BuildingController extends Controller
      *         description="Building ID",
      *         @OA\Schema(type="integer", example=1)
      *     ),
-     *     @OA\Response(
+     *     @OA\Responses(
      *         response=200,
      *         description="Building detail retrieved successfully",
      *         @OA\JsonContent(
@@ -127,7 +127,7 @@ class BuildingController extends Controller
      *             )
      *         )
      *     ),
-     *     @OA\Response(response=404, description="Building not found")
+     *     @OA\Responses(response=404, description="Building not found")
      * )
      */
     public function show($id): JsonResponse
@@ -167,7 +167,7 @@ class BuildingController extends Controller
      *             @OA\Property(property="notes", type="string", example="Updated notes")
      *         )
      *     ),
-     *     @OA\Response(response=200, description="Updated successfully")
+     *     @OA\Responses(response=200, description="Updated successfully")
      * )
      */
     public function update(UpdateBuildingRequest $request, $id): JsonResponse
@@ -203,7 +203,7 @@ class BuildingController extends Controller
      *         required=true,
      *         @OA\Schema(type="integer")
      *     ),
-     *     @OA\Response(response=200, description="Deleted successfully")
+     *     @OA\Responses(response=200, description="Deleted successfully")
      * )
      */
     public function destroy($id): JsonResponse

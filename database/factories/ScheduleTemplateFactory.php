@@ -15,7 +15,7 @@ class ScheduleTemplateFactory extends Factory
         $endHour = $startHour + 2;
 
         return [
-            'room_id' => fn() => \App\Models\Room::factory(),
+            'room_id' => \App\Models\Room::factory(),
             'weekday' => $this->faker->numberBetween(0, 6),
             'start_time' => sprintf('%02d:00:00', $startHour),
             'end_time' => sprintf('%02d:00:00', $endHour),

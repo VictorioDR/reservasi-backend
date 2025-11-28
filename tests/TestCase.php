@@ -27,9 +27,10 @@ abstract class TestCase extends BaseTestCase
 
         if (!static::$migrated) {
             Artisan::call('migrate:fresh');
-            Artisan::call('db:seed', ['--class' => \Database\Seeders\TestSeeder::class]);
+            Artisan::call('db:seed', ['--class' => \Database\Seeders\RoleSeeder::class]);
             static::$migrated = true;
         }
+
 
         $adminRole = Role::firstOrCreate(['name' => 'admin'], ['label' => 'Administrator']);
         Role::firstOrCreate(['name' => 'staff'], ['label' => 'Staff']);

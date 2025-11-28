@@ -9,11 +9,12 @@ class FeedbackPolicy
 {
     public function update(User $user, Feedback $feedback): bool
     {
-        return $user->id === $feedback->user_id || $user->role === 'admin';
+        return $user->id === $feedback->user_id || $user->role?->name === 'admin';
     }
 
     public function delete(User $user, Feedback $feedback): bool
     {
-        return $user->id === $feedback->user_id || $user->role === 'admin';
+        return $user->id === $feedback->user_id || $user->role?->name === 'admin';
     }
+
 }
