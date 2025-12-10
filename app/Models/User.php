@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Notifications\ResetPasswordNotification;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
@@ -31,7 +32,9 @@ class User extends Authenticatable implements JWTSubject
     protected $casts = [
         'email_verified_at' => 'datetime',
         'is_active' => 'boolean',
+        'role_id' => 'integer',
     ];
+
 
     protected static function boot()
     {
@@ -62,16 +65,25 @@ class User extends Authenticatable implements JWTSubject
     public function setPasswordAttribute($value)
     {
         if (empty($value)) return;
-
-        if (Hash::needsRehash($value)) {
-            $this->attributes['password'] = Hash::make($value);
-        } else {
+        if (strlen($value) === 60 && preg_match('/^\$2y\$/', $value)) {
             $this->attributes['password'] = $value;
+            return;
         }
+
+        $this->attributes['password'] = Hash::make($value);
     }
+
+
 
     public function verifyPassword($password): bool
     {
         return Hash::check($password, $this->password);
     }
+
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+
 }

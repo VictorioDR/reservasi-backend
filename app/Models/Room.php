@@ -27,11 +27,11 @@ class Room extends Model
         'is_active' => 'boolean',
     ];
 
-    protected $appends = ['image_url']; // 🆕
+    protected $appends = ['image_url'];
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? url('storage/' . $this->image) : null;
+        return $this->image ? asset('storage/' . $this->image) : null;
     }
 
     public function building(): BelongsTo

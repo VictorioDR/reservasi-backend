@@ -11,13 +11,11 @@ class ReservationFactory extends Factory
     public function definition(): array
     {
         $start = now()->addDays(1);
-        $end = $start->clone()->addHours(2);
-        $room = Room::inRandomOrder()->first() ?? Room::factory()->create();
-        $user = User::inRandomOrder()->first() ?? User::factory()->create();
+        $end = $start->copy()->addHours(2);
 
         return [
-            'user_id' => $user->id,
-            'room_id' => $room->id,
+            'user_id' => User::factory(),
+            'room_id' => Room::factory(),
             'start_at' => $start,
             'end_at' => $end,
             'status' => 'pending',

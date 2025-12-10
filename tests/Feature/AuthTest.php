@@ -5,9 +5,12 @@ namespace Tests\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class AuthTest extends TestCase
 {
+    use RefreshDatabase;
+
     #[Test]
     public function test_register_returns_token(): void
     {
@@ -17,10 +20,6 @@ class AuthTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
         ]);
-
-        if ($response->getStatusCode() === 500) {
-            dump($response->json());
-        }
 
         $response->assertStatus(201)
             ->assertJsonStructure(['status', 'message', 'user', 'token']);

@@ -16,9 +16,14 @@ class ReservationLogResource extends JsonResource
             'notes'          => $this->notes,
             'created_at'     => $this->created_at,
             'updated_at'     => $this->updated_at,
-            'reservation' => new ReservationResource($this->whenLoaded('reservation')),
-            'actor'       => new UserResource($this->whenLoaded('actor')),
+
+            'reservation' => $this->whenLoaded('reservation',
+                fn() => new ReservationResource($this->reservation)
+            ),
+
+            'actor' => $this->whenLoaded('actor',
+                fn() => new UserResource($this->actor)
+            ),
         ];
     }
 }
-

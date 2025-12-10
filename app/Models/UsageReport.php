@@ -24,7 +24,15 @@ class UsageReport extends Model
 
     public function room()
     {
-        return $this->hasOneThrough(Room::class, Reservation::class, 'id', 'id', 'reservation_id', 'room_id');
+        return $this->hasOneThrough(
+            Room::class,          // model akhir
+            Reservation::class,   // model perantara
+            'id',                 // foreign key di reservations (pk reservations)
+            'id',                 // foreign key di rooms (pk rooms)
+            'reservation_id',     // fk di usage_reports → reservations.id
+            'room_id'             // fk di reservations → rooms.id
+        );
     }
+
 
 }

@@ -72,26 +72,33 @@ class BuildingController extends Controller
      *     @OA\Responses(response=201, description="Building created")
      * )
      */
-    public function store(StoreBuildingRequest $request): JsonResponse
+    public function store(Request $request)
     {
-        try {
-            $data = $request->validated();
+        $data = $request->validate([
+            'name' => 'required',
+            'address' => 'nullable',
+            'image' => 'nullable'
+        ]);
 
-            if (!empty($data['image'])) {
-                $data['image'] = $this->handleImageUpload($data['image']);
-            }
+        if ($request->image && str_contains($request->image, 'base64')) {
 
-            $building = Building::create($data);
+            $image = explode(',', $request->image)[1];
+            $imageName = 'building_' . time() . '.png';
 
-            return response()->json([
-                'status' => true,
-                'message' => 'Building created successfully',
-                'data' => new BuildingResource($building),
-            ], 201);
-        } catch (Exception $e) {
-            return $this->errorResponse('Failed to create building', $e);
+            Storage::disk('public')->put('buildings/' . $imageName, base64_decode($image));
+
+            $data['image'] = 'buildings/' . $imageName;
         }
+
+        $building = Building::create($data);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Building created successfully',
+            'data' => $building
+        ], 201);
     }
+
 
     /**
      * @OA\Get(

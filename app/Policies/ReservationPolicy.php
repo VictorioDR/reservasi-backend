@@ -9,11 +9,14 @@ class ReservationPolicy
 {
     public function update(User $user, Reservation $reservation): bool
     {
-        return $user->id === $reservation->user_id || $user->role === 'admin';
+        return $user->id === $reservation->user_id
+            || $user->role?->name === 'admin';
     }
 
     public function delete(User $user, Reservation $reservation): bool
     {
-        return $user->id === $reservation->user_id || $user->role === 'admin';
+        return $user->id === $reservation->user_id
+            || $user->role?->name === 'admin';
     }
 }
+

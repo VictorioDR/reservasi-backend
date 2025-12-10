@@ -11,7 +11,8 @@ class LogReservationCreated
     {
         ReservationLog::create([
             'reservation_id' => $event->reservation->id,
-            'message' => "Reservation created"
+            'action' => "created",
+            'notes' => "Reservation created"
         ]);
     }
 }

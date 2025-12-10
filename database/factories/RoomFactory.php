@@ -12,14 +12,12 @@ class RoomFactory extends Factory
         return [
             'building_id' => Building::factory(),
             'name' => $this->faker->word(),
-            'code' => fake()->unique()->bothify('RM-###'),
+            'code' => $this->faker->unique()->bothify('RM-###'),
             'capacity' => $this->faker->numberBetween(10, 100),
-            'facilities' => json_encode($this->faker->randomElements(['AC', 'LCD', 'Mic'], 2)),
+            'facilities' => $this->faker->randomElements(['AC', 'LCD', 'Mic'], 2),
             'description' => $this->faker->sentence(),
-            'image' => 'rooms/default.png', // 👈 biar stabil di unit test
+            'image' => 'rooms/default.png',
             'is_active' => true,
         ];
     }
 }
-
-

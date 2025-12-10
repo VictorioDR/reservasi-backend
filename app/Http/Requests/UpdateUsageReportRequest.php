@@ -14,7 +14,7 @@ class UpdateUsageReportRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'after_photo_path' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+            'after_photo_path' => 'nullable|string|starts_with:data:image',
             'notes' => 'nullable|string',
             'status' => 'in:submitted,reviewed,action_required',
         ];

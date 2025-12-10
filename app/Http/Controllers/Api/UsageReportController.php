@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 /**
  * @OA\Tag(
  *     name="Usage Reports",
- *     description="Usage report management"
+ *     description="Manage usage reports including before/after photos"
  * )
  */
 class UsageReportController extends Controller
@@ -23,7 +23,7 @@ class UsageReportController extends Controller
      *     path="/api/usage-reports",
      *     tags={"Usage Reports"},
      *     summary="List usage reports",
-     *     @OA\Responses(response=200, description="List usage reports")
+     *     @OA\Response(response=200, description="List usage reports")
      * )
      */
     public function index(): JsonResponse
@@ -43,31 +43,44 @@ class UsageReportController extends Controller
      *     tags={"Usage Reports"},
      *     summary="Create usage report",
      *     @OA\RequestBody(
+     *         required=true,
      *         @OA\JsonContent(
+     *             required={"reservation_id"},
      *             @OA\Property(property="reservation_id", type="integer", example=5),
-     *             @OA\Property(property="before_photo_path", type="string", example="data:image/png;base64,iVBORw0KGgo..."),
-     *             @OA\Property(property="after_photo_path", type="string", example="data:image/png;base64,iVBORw0KGgo..."),
-     *             @OA\Property(property="notes", type="string", example="Clean and neat"),
+     *             @OA\Property(property="before_photo_path", type="string",
+     *                 description="Can be base64, uploaded file, or string filename",
+     *                 example="data:image/png;base64,iVBORw0KGgo..."
+     *             ),
+     *             @OA\Property(property="after_photo_path", type="string",
+     *                 description="Can be base64, uploaded file, or string filename",
+     *                 example="after.jpg"
+     *             ),
+     *             @OA\Property(property="notes", type="string", example="Room clean and neat"),
      *             @OA\Property(property="status", type="string", example="submitted")
      *         )
      *     ),
-     *     @OA\Responses(response=201, description="Usage report created")
+     *     @OA\Response(response=201, description="Usage report created successfully")
      * )
      */
     public function store(StoreUsageReportRequest $request): JsonResponse
     {
         $validated = $request->validated();
-
         if ($request->hasFile('before_photo_path')) {
-            $validated['before_photo_path'] = $request->file('before_photo_path')->store('usage_reports', 'public');
+            $validated['before_photo_path'] = $request->file('before_photo_path')
+                ->store('usage_reports', 'public');
         } elseif ($this->isBase64($request->before_photo_path)) {
             $validated['before_photo_path'] = $this->storeBase64Image($request->before_photo_path);
+        } else {
+            $validated['before_photo_path'] = $request->before_photo_path;
         }
 
         if ($request->hasFile('after_photo_path')) {
-            $validated['after_photo_path'] = $request->file('after_photo_path')->store('usage_reports', 'public');
+            $validated['after_photo_path'] = $request->file('after_photo_path')
+                ->store('usage_reports', 'public');
         } elseif ($this->isBase64($request->after_photo_path)) {
             $validated['after_photo_path'] = $this->storeBase64Image($request->after_photo_path);
+        } else {
+            $validated['after_photo_path'] = $request->after_photo_path;
         }
 
         $report = UsageReport::create($validated);
@@ -85,7 +98,7 @@ class UsageReportController extends Controller
      *     tags={"Usage Reports"},
      *     summary="Show usage report",
      *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\Responses(response=200, description="Usage report detail")
+     *     @OA\Response(response=200, description="Usage report detail")
      * )
      */
     public function show(UsageReport $usageReport): JsonResponse
@@ -102,27 +115,30 @@ class UsageReportController extends Controller
      *     path="/api/usage-reports/{id}",
      *     tags={"Usage Reports"},
      *     summary="Update usage report",
-     *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
+     *     @OA\Parameter(name="id", in="path", required=true),
      *     @OA\RequestBody(
      *         @OA\JsonContent(
-     *             @OA\Property(property="after_photo_path", type="string"),
+     *             @OA\Property(property="after_photo_path", type="string",
+     *                 description="Can be base64, uploaded file, or string filename"),
      *             @OA\Property(property="notes", type="string"),
      *             @OA\Property(property="status", type="string", example="reviewed")
      *         )
      *     ),
-     *     @OA\Responses(response=200, description="Usage report updated")
+     *     @OA\Response(response=200, description="Usage report updated")
      * )
      */
     public function update(UpdateUsageReportRequest $request, UsageReport $usageReport): JsonResponse
     {
         $validated = $request->validated();
-
         if ($request->hasFile('after_photo_path')) {
             Storage::disk('public')->delete($usageReport->after_photo_path);
-            $validated['after_photo_path'] = $request->file('after_photo_path')->store('usage_reports', 'public');
+            $validated['after_photo_path'] = $request->file('after_photo_path')
+                ->store('usage_reports', 'public');
         } elseif ($this->isBase64($request->after_photo_path)) {
             Storage::disk('public')->delete($usageReport->after_photo_path);
             $validated['after_photo_path'] = $this->storeBase64Image($request->after_photo_path);
+        } elseif ($request->after_photo_path) {
+            $validated['after_photo_path'] = $request->after_photo_path;
         }
 
         $usageReport->update($validated);
@@ -139,8 +155,8 @@ class UsageReportController extends Controller
      *     path="/api/usage-reports/{id}",
      *     tags={"Usage Reports"},
      *     summary="Delete usage report",
-     *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
-     *     @OA\Responses(response=200, description="Report deleted")
+     *     @OA\Parameter(name="id", in="path", required=true),
+     *     @OA\Response(response=200, description="Usage report deleted")
      * )
      */
     public function destroy(UsageReport $usageReport): JsonResponse

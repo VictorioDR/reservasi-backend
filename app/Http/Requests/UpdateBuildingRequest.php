@@ -13,10 +13,9 @@ class UpdateBuildingRequest extends FormRequest
 
     public function rules(): array
     {
-        $id = $this->route('building') ?? $this->route('id');
         return [
             'name' => 'sometimes|required|string|max:255',
-            'code' => "nullable|string|max:50|unique:buildings,code,{$id}",
+            'code' => 'nullable|string|max:50', // UNIQUE DIHAPUS
             'address' => 'nullable|string',
             'contact_phone' => 'nullable|string|max:50',
             'notes' => 'nullable|string',

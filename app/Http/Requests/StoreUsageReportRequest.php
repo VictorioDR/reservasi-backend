@@ -15,11 +15,11 @@ class StoreUsageReportRequest extends FormRequest
     {
         return [
             'reservation_id' => 'required|exists:reservations,id',
-            'before_photo_path' => 'nullable|string',
-            'after_photo_path' => 'nullable|string',
+            'before_photo_path' => 'nullable',
+            'after_photo_path' => 'nullable',
+
             'notes' => 'nullable|string',
             'status' => 'in:submitted,reviewed,action_required',
         ];
     }
-
 }

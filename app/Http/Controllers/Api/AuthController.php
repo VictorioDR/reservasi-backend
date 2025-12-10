@@ -208,20 +208,15 @@ class AuthController extends Controller
     {
         $request->validate(["email" => "required|email"]);
 
-        $status = Password::sendResetLink($request->only("email"));
-
-        if ($status === Password::RESET_LINK_SENT) {
-            return response()->json([
-                "status" => true,
-                "message" => "Password reset link sent"
-            ]);
-        }
+        $token = Password::createToken(User::where('email', $request->email)->first());
 
         return response()->json([
-            "status" => false,
-            "message" => "Failed to send reset link"
-        ], 400);
+            "status" => true,
+            "token" => $token,
+            "message" => "Use this token for reset password"
+        ]);
     }
+
 
     /**
      * @OA\Post(

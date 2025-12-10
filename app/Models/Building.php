@@ -31,10 +31,11 @@ class Building extends Model
         return $this->hasMany(Room::class);
     }
 
+
     protected static function booted()
     {
         static::deleting(function ($building) {
-            $building->rooms()->delete();
+            $building->rooms->each->delete();
         });
     }
 }

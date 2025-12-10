@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('building_id')->constrained('buildings')->cascadeOnDelete();
             $table->string('name');
-            $table->string('code')->nullable()->unique();
+            $table->string('code')->nullable();
             $table->integer('capacity')->default(0);
             $table->json('facilities')->nullable();
             $table->text('description')->nullable();
@@ -27,4 +27,3 @@ return new class extends Migration
         Schema::dropIfExists('rooms');
     }
 };
-

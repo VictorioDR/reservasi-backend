@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('buildings', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('code')->nullable()->unique();
+            $table->string('code')->nullable();
             $table->text('address')->nullable();
             $table->string('contact_phone')->nullable();
             $table->text('notes')->nullable();

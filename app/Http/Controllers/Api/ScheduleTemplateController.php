@@ -18,27 +18,51 @@ use App\Models\Room;
 class ScheduleTemplateController extends Controller
 {
     /**
-     * @OA\Post(
-     *     path="/api/admin/rooms/{roomId}/schedule-templates",
-     *     summary="Membuat template jadwal mingguan",
+     * @OA\Get(
+     *     path="/api/admin/schedules/templates",
+     *     summary="List semua schedule template",
      *     tags={"Schedule Templates"},
      *     security={{"bearerAuth":{}}},
-     *     @OA\Parameter(
-     *         name="roomId",
-     *         in="path",
-     *         description="ID Ruangan",
-     *         required=true,
-     *         @OA\Schema(type="integer")
-     *     ),
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateRequest")
-     *     ),
-     *     @OA\Responses(
-     *         response=201,
-     *         description="Template created",
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
+     *         @OA\JsonContent(type="array", @OA\Items(ref="#/components/schemas/ScheduleTemplateResource"))
+     *     )
+     * )
+     */
+    public function index()
+    {
+        return ScheduleTemplateResource::collection(ScheduleTemplate::all());
+    }
+
+    /**
+     * @OA\Get(
+     *     path="/api/admin/schedules/templates/{id}",
+     *     summary="Detail schedule template",
+     *     tags={"Schedule Templates"},
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(name="id", in="path", required=true),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Success",
      *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateResource")
      *     )
+     * )
+     */
+    public function show($id)
+    {
+        return new ScheduleTemplateResource(ScheduleTemplate::findOrFail($id));
+    }
+
+    /**
+     * @OA\Post(
+     *     path="/api/admin/rooms/{roomId}/schedule-templates",
+     *     summary="Tambah schedule template baru",
+     *     tags={"Schedule Templates"},
+     *     security={{"bearerAuth":{}}},
+     *     @OA\Parameter(name="roomId", in="path", required=true),
+     *     @OA\RequestBody(required=true, @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateRequest")),
+     *     @OA\Response(response=201, description="Created", @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateResource"))
      * )
      */
     public function store(StoreScheduleTemplateRequest $request, $roomId)
@@ -47,8 +71,8 @@ class ScheduleTemplateController extends Controller
 
         $data = $request->validated();
         $data['room_id'] = $roomId;
-        $data['start_time'] = $data['start_time'] . ':00';
-        $data['end_time'] = $data['end_time'] . ':00';
+        $data['start_time'] .= ':00';
+        $data['end_time'] .= ':00';
 
         $template = ScheduleTemplate::create($data);
 
@@ -58,25 +82,12 @@ class ScheduleTemplateController extends Controller
     /**
      * @OA\Put(
      *     path="/api/admin/schedule-templates/{id}",
-     *     summary="Update template jadwal",
+     *     summary="Update schedule template",
      *     tags={"Schedule Templates"},
      *     security={{"bearerAuth":{}}},
-     *     @OA\Parameter(
-     *         name="id",
-     *         in="path",
-     *         description="ID Template",
-     *         required=true,
-     *         @OA\Schema(type="integer")
-     *     ),
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateRequest")
-     *     ),
-     *     @OA\Responses(
-     *         response=200,
-     *         description="Template updated",
-     *         @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateResource")
-     *     )
+     *     @OA\Parameter(name="id", in="path", required=true),
+     *     @OA\RequestBody(required=true, @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateRequest")),
+     *     @OA\Response(response=200, description="Updated", @OA\JsonContent(ref="#/components/schemas/ScheduleTemplateResource"))
      * )
      */
     public function update(UpdateScheduleTemplateRequest $request, $id)
@@ -85,13 +96,8 @@ class ScheduleTemplateController extends Controller
 
         $data = $request->validated();
 
-        if (isset($data['start_time'])) {
-            $data['start_time'] .= ':00';
-        }
-
-        if (isset($data['end_time'])) {
-            $data['end_time'] .= ':00';
-        }
+        if (isset($data['start_time'])) $data['start_time'] .= ':00';
+        if (isset($data['end_time']))   $data['end_time'] .= ':00';
 
         $template->update($data);
 
@@ -101,27 +107,16 @@ class ScheduleTemplateController extends Controller
     /**
      * @OA\Delete(
      *     path="/api/admin/schedule-templates/{id}",
-     *     summary="Hapus template jadwal",
+     *     summary="Hapus schedule template",
      *     tags={"Schedule Templates"},
      *     security={{"bearerAuth":{}}},
-     *     @OA\Parameter(
-     *         name="id",
-     *         in="path",
-     *         description="ID Template",
-     *         required=true,
-     *         @OA\Schema(type="integer")
-     *     ),
-     *     @OA\Responses(
-     *         response=200,
-     *         description="Template deleted"
-     *     )
+     *     @OA\Parameter(name="id", in="path", required=true),
+     *     @OA\Response(response=200, description="Deleted")
      * )
      */
     public function destroy($id)
     {
-        $template = ScheduleTemplate::findOrFail($id);
-        $template->delete();
-
+        ScheduleTemplate::findOrFail($id)->delete();
         return response()->json(['message' => 'Template deleted']);
     }
 }

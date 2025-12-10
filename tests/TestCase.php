@@ -31,15 +31,15 @@ abstract class TestCase extends BaseTestCase
             static::$migrated = true;
         }
 
-
         $adminRole = Role::firstOrCreate(['name' => 'admin'], ['label' => 'Administrator']);
         Role::firstOrCreate(['name' => 'staff'], ['label' => 'Staff']);
+        Role::firstOrCreate(['name' => 'user'], ['label' => 'Regular User']);
 
         $this->user = User::firstOrCreate(
             ['email' => 'admin@example.com'],
             [
                 'name' => 'Admin Test',
-                'password' => 'password', // mutator akan hash
+                'password' => 'password',
                 'role_id' => $adminRole->id,
                 'is_active' => true,
             ]
@@ -48,31 +48,51 @@ abstract class TestCase extends BaseTestCase
         $this->token = JWTAuth::fromUser($this->user);
     }
 
-    protected function authGet($uri, array $headers = [])
+    protected function authGet($url)
     {
-        return $this->getJson($uri, $this->withAuth($headers));
-    }
+        $adminRole = Role::where('name', 'admin')->first();
+        $user = User::factory()->create(['role_id' => $adminRole->id]);
+        $token = auth()->login($user);
 
-    protected function authPost($uri, array $data = [], array $headers = [])
-    {
-        return $this->postJson($uri, $data, $this->withAuth($headers));
-    }
-
-    protected function authPut($uri, array $data = [], array $headers = [])
-    {
-        return $this->putJson($uri, $data, $this->withAuth($headers));
-    }
-
-    protected function authDelete($uri, array $data = [], array $headers = [])
-    {
-        return $this->deleteJson($uri, $data, $this->withAuth($headers));
-    }
-
-    protected function withAuth(array $headers = []): array
-    {
-        return array_merge([
-            'Authorization' => "Bearer {$this->token}",
+        return $this->withHeaders([
+            'Authorization' => "Bearer $token",
             'Accept' => 'application/json',
-        ], $headers);
+        ])->getJson($url);
+    }
+
+    protected function authPost($url, $data = [])
+    {
+        $adminRole = Role::where('name', 'admin')->first();
+        $user = User::factory()->create(['role_id' => $adminRole->id]);
+        $token = auth()->login($user);
+
+        return $this->withHeaders([
+            'Authorization' => "Bearer $token",
+            'Accept' => 'application/json',
+        ])->postJson($url, $data);
+    }
+
+    protected function authPut($url, $data = [])
+    {
+        $adminRole = Role::where('name', 'admin')->first();
+        $user = User::factory()->create(['role_id' => $adminRole->id]);
+        $token = auth()->login($user);
+
+        return $this->withHeaders([
+            'Authorization' => "Bearer $token",
+            'Accept' => 'application/json',
+        ])->putJson($url, $data);
+    }
+
+    protected function authDelete($url)
+    {
+        $adminRole = Role::where('name', 'admin')->first();
+        $user = User::factory()->create(['role_id' => $adminRole->id]);
+        $token = auth()->login($user);
+
+        return $this->withHeaders([
+            'Authorization' => "Bearer $token",
+            'Accept' => 'application/json',
+        ])->deleteJson($url);
     }
 }
